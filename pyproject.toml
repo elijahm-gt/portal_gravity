@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portal-gravity"
+version = "0.2.0"
+description = "2D finite-element gravity with portals, plus particle and rigid-body dynamics"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "matplotlib", "pillow"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+portal-static = "portal_gravity.cli:static_main"
+portal-animate = "portal_gravity.cli:animate_main"
+portal-sweep = "portal_gravity.cli:sweep_main"
+portal-gui = "portal_gravity.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
